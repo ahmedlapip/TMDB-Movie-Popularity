@@ -1,47 +1,44 @@
-# TMDB Movie Popularity Prediction
+# Movie Popularity Prediction
 
-A concise project for predicting movie popularity using TMDB data, feature engineering, and regression models.
+In this project, we worked on predicting movie popularity using TMDB data. We approached the problem in two phases: predicting the popularity score using regression, then predicting the popularity level using classification.
 
-## Project Summary
+One of the main challenges was the quality of the data. Many movies had missing information, so part of the work was to improve the dataset before comparing the models.
 
-- Predict movie popularity from TMDB data using cleaned metadata, text-based features, and emotional analysis.
-- Fill missing values from IMDb and TMDB sources to improve data quality.
-- Use feature engineering such as release date extraction, text counts, weighted ratings, and log transforms.
-- Compare regression models like Linear Regression, Ridge, Lasso, ElasticNet, RandomForest, XGBoost, and LightGBM.
-- Also explore a classification stage in Phase 2 with LightGBM and other classifiers.
+## Data preparation and feature engineering
 
-## Key Highlights
+- Filled missing movie information using IMDb and the TMDB API.
+- Cleaned duplicate records, missing values and outliers.
+- Extracted features from release dates, genres, production information and movie descriptions.
+- Used weighted ratings, log transformations and feature selection.
+- Explored emotion and sentiment features from movie text using the NRC emotion intensity and VAD lexicons.
 
-- Data cleaning includes duplicate removal, null handling, and outlier cutoff at the 99th percentile for popularity.
-- Major predictors: `vote_count`, `vote_average`, `runtime`, `revenue`, and emotional/text features.
-- Best regression performance reached around **0.79 test R2** after strong data quality improvements.
-- Classification performance reached around **85% accuracy** in Phase 2.
+## Experiments and results
 
-## Data Workflow
+The notebooks compare linear models and tree-based models, including Ridge, Lasso, ElasticNet, Random Forest, XGBoost and LightGBM, across the two phases.
 
-1. Load the main dataset from `Filled_dataset.csv`.
-2. Fill missing genres and other fields using IMDb manual data and TMDB API calls.
-3. Remove or impute missing values for critical features.
-4. Engineer features from release date, overview text, genres, production metadata, and ratings.
-5. Train and compare multiple models with cross-validation and hyperparameter tuning.
+| Task | Best model in the saved comparison | Test result |
+| --- | --- | --- |
+| Regression | LightGBM | R² = 0.7958 |
+| Classification | XGBoost | Accuracy = 85.27%, weighted F1 = 0.8376 |
 
-## Files in This Repository
+The regression comparison uses 207,585 test samples; the classification comparison uses 209,408 test samples. Both notebooks use an 80/20 split, with stratification in the classification phase. These are the results recorded in the notebooks, not a separate external benchmark.
 
-- `CS_24_phase_1.ipynb` — Phase 1 analysis, regression modeling, and feature engineering.
-- `CS_24_Phase_2.ipynb` — Phase 2 work with classification and model tuning.
-- `fill_sentiment_features.ipynb` — Sentiment/emotion feature extraction from movie text.
-- `server.py` — Project server script.
-- `test_script_phase_1.py` — Phase 1 tests.
-- `test_script_phase_2.py` — Phase 2 tests.
-- `NRC-Emotion-Intensity-Lexicon-v1.txt` — Emotion lexicon used for feature creation.
-- `NRC-VAD-Lexicon-v2.1.txt` — Valence-Arousal-Dominance lexicon used in analysis.
+## Repository structure
 
-## How to Use
+| File | Description |
+| --- | --- |
+| [CS_24_phase_1.ipynb](CS_24_phase_1.ipynb) | Data preparation, feature engineering and regression experiments |
+| [CS_24_Phase_2.ipynb](CS_24_Phase_2.ipynb) | Classification experiments and model comparison |
+| [fill_sentiment_features.ipynb](fill_sentiment_features.ipynb) | Emotion and sentiment feature extraction |
+| [test_script_phase_1.py](test_script_phase_1.py) | Regression evaluation |
+| [test_script_phase_2.py](test_script_phase_2.py) | Classification evaluation |
+| [server.py](server.py) | Project server |
+| [Project report](Movie%20Popularity%20Prediction.pdf) | Further details about the project |
 
-- Open the notebooks in order: `CS_24_phase_1.ipynb`, then `CS_24_Phase_2.ipynb`.
-- Run the preprocessing, feature engineering, and model training cells.
-- Review results and comparisons in each notebook.
+## Reproducing the experiments
 
-## Conclusion
+Start with the notebooks for Phase 1 and Phase 2. The original training and test datasets and saved model artifacts are not included in this repository; the evaluation scripts expect these files locally. The notebooks include the saved experiment outputs.
 
-This project demonstrates how movie popularity can be predicted by combining data engineering, feature selection, NLP-derived emotion features, and multiple regression techniques.
+## Limitations
+
+The models use information such as vote counts and revenue, which may be available only after a movie is released. These results should therefore not be interpreted as pre-release popularity forecasts. A separate experiment using only information available before release would be needed to evaluate that problem.
